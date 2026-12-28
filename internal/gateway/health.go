@@ -24,7 +24,7 @@ func healthHandler(routes []config.Route, log *slog.Logger) http.Handler {
 		for _, route := range routes {
 			start := time.Now()
 			status := "ok"
-			resp, err := client.Get(route.Backend + "/api/health")
+			resp, err := client.Get(route.Backend + route.Health)
 			ms := time.Since(start).Milliseconds()
 			if err != nil || (resp != nil && resp.StatusCode >= 400) {
 				status = "degraded"

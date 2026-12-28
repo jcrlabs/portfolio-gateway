@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  tag: develop-4477ac2
+  tag: develop-887a518
 
 ingress:
   host: portfolio-api-test.jcrlabs.net
