@@ -24,7 +24,7 @@ internal/
 ├── gateway/
 │   ├── proxy.go             # NewMux — registra rutas con strip prefix
 │   ├── middleware.go        # RequestID, Logger, CORS, RateLimit, Recover, Metrics
-│   └── health.go            # GET /healthz — consulta /api/health de cada backend
+│   └── health.go            # GET /healthz — consulta el `health` de cada ruta (default /api/health)
 └── metrics/
     └── metrics.go           # Prometheus histogram + counter
 routing.yaml                 # rutas declarativas

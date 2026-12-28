@@ -19,6 +19,8 @@ type Route struct {
 	Name    string `yaml:"name"`
 	Prefix  string `yaml:"prefix"`
 	Backend string `yaml:"backend"`
+	// Health is the backend path probed by /healthz (defaults to /api/health)
+	Health string `yaml:"health"`
 }
 
 type routingFile struct {
@@ -44,6 +46,11 @@ func LoadRoutes(path string) []Route {
 	var rf routingFile
 	if err = yaml.Unmarshal(data, &rf); err != nil {
 		log.Fatalf("parse routing file: %v", err)
+	}
+	for i := range rf.Routes {
+		if rf.Routes[i].Health == "" {
+			rf.Routes[i].Health = "/api/health"
+		}
 	}
 	return rf.Routes
 }
